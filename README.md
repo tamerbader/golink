@@ -74,3 +74,5 @@ npm run icons   # regenerate PNG icons
 ```
 
 After editing files, reload the extension from `chrome://extensions`.
+
+<!-- Clean PR test: docs-only change -->
