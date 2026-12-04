@@ -1,4 +1,4 @@
-# Go Links (merge conflict test - PR side)
+# Go Links (merge conflict test - PR side and main side)
 
 A personal Chrome extension that brings corporate-style **go links** to your own
 browser. Type `go/calendar` in the address bar and jump straight to
