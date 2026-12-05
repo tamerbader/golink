@@ -1,4 +1,4 @@
-# Go Links (base branch edit)
+# Go Links (base branch edit; PR branch edit)
 
 A personal Chrome extension that brings corporate-style **go links** to your own
 browser. Type `go/calendar` in the address bar and jump straight to
