@@ -1,7 +1,7 @@
 # Go Links (merge conflict test - main side)
 
 A personal Chrome extension (stack layer 1 edit) that brings go links to your own
-browser. Type `go/calendar` in the address bar and jump straight to
+browser (stack layer 2 conflicting edit). Type `go/calendar` in the address bar and jump straight to
 `https://outlook.cloud.microsoft/calendar` — no server, no DNS tricks, all local.
 
 ## Features
