@@ -71,6 +71,7 @@ function appendPath(url, rest) {
  * Resolve a command + rest against a shortcuts map to a destination URL.
  * - Lookup is case-insensitive.
  * - If the target URL contains `%s`, the rest is URL-encoded and substituted.
+ *   Slashes are preserved so multi-segment args (e.g. "org/repo") stay paths.
  * - Otherwise any rest is appended as a path segment.
  * Returns the destination URL string, or null when the command is unknown.
  */
@@ -80,7 +81,7 @@ export function resolve(command, rest, shortcuts) {
   const url = entryUrl(shortcuts[name]);
   if (!url) return null;
   if (url.includes('%s')) {
-    return url.replace(/%s/g, encodeURIComponent(rest || ''));
+    return url.replace(/%s/g, (rest || '').split('/').map(encodeURIComponent).join('/'));
   }
   if (rest) return appendPath(url, rest);
   return url;

@@ -61,6 +61,12 @@ test('resolve substitutes %s and URL-encodes the args', () => {
   );
 });
 
+test('resolve keeps slashes in %s args so repo paths work', () => {
+  const sc = { repo: 'https://github.com/%s' };
+  assert.equal(resolve('repo', 'github/copilot', sc), 'https://github.com/github/copilot');
+  assert.equal(resolve('gh', 'a b/c', SHORTCUTS), 'https://github.com/search?q=a%20b/c');
+});
+
 test('resolve appends path when target has no %s', () => {
   assert.equal(
     resolve('calendar', 'view/week', SHORTCUTS),
