@@ -70,7 +70,8 @@ function appendPath(url, rest) {
 /**
  * Resolve a command + rest against a shortcuts map to a destination URL.
  * - Lookup is case-insensitive.
- * - If the target URL contains `%s`, the rest is URL-encoded and substituted.
+ * - If the target URL contains `%s`, the rest is form-encoded (spaces -> "+",
+ *   "/" -> "%2F") so it is always a single opaque query value.
  * - Otherwise any rest is appended as a path segment.
  * Returns the destination URL string, or null when the command is unknown.
  */
@@ -80,7 +81,7 @@ export function resolve(command, rest, shortcuts) {
   const url = entryUrl(shortcuts[name]);
   if (!url) return null;
   if (url.includes('%s')) {
-    return url.replace(/%s/g, encodeURIComponent(rest || ''));
+    return url.replace(/%s/g, encodeURIComponent(rest || '').replace(/%20/g, '+'));
   }
   if (rest) return appendPath(url, rest);
   return url;

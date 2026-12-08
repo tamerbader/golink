@@ -57,8 +57,12 @@ test('resolve is case-insensitive', () => {
 test('resolve substitutes %s and URL-encodes the args', () => {
   assert.equal(
     resolve('gh', 'hello world', SHORTCUTS),
-    'https://github.com/search?q=hello%20world'
+    'https://github.com/search?q=hello+world'
   );
+});
+
+test('resolve encodes slashes in %s args as a single query value', () => {
+  assert.equal(resolve('gh', 'a b/c', SHORTCUTS), 'https://github.com/search?q=a+b%2Fc');
 });
 
 test('resolve appends path when target has no %s', () => {
