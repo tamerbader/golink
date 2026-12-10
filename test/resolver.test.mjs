@@ -97,3 +97,12 @@ test('resolveUrl end-to-end', () => {
   });
   assert.equal(resolveUrl('http://example.com', SHORTCUTS).url, null);
 });
+
+test('resolve treats names as case-sensitive (go/PR and go/pr can differ)', () => {
+  const shortcuts = {
+    pr: { url: 'https://github.com/pulls' },
+    PR: { url: 'https://example.com/press-releases' },
+  };
+  assert.equal(resolve('pr', '', shortcuts), 'https://github.com/pulls');
+  assert.equal(resolve('PR', '', shortcuts), 'https://example.com/press-releases');
+});

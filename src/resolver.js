@@ -3,7 +3,7 @@
 
 /** Lowercase + trim a shortcut name for case-insensitive matching. */
 export function normalizeName(name) {
-  return String(name == null ? '' : name).trim().toLowerCase();
+  return String(name == null ? '' : name).trim();
 }
 
 /** Pull the URL string out of a stored entry (string or {url}). */
