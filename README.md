@@ -1,4 +1,4 @@
-# Go Links (merge conflict test - main side)
+# Go Links (merge conflict test - main side) test
 
 A personal Chrome extension (main-side edit for stack conflict) that brings go links to your own
 browser. Type `go/calendar` in the address bar and jump straight to
